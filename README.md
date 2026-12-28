@@ -32,6 +32,10 @@ python bench/estimate.py
 
 `estimate.py` holds the counts from our run; edit them there if yours differ.
 
+## The speed test
+`speedtest/` holds a small module that will measure the real decoding speed on the radio, in RAM only.
+It has only been tested on a PC so far. See [speedtest/README.md](speedtest/README.md).
+
 ## Rules
 No vendor firmware, Apple keys or certificates in this repository. No flashing without a backup and a tested way back.
 
