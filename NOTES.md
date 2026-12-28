@@ -46,6 +46,8 @@ Updated 2026-12-28. Labels: VERIFIED (seen in a document, log or my own test), L
   GetCurrentPosition, GetCarTrip1, GetDestination (with ETA), GetCarTime, LaunchGuidance.
   So speed and clock can come from the car, not the phone. No "next turn" call found.
 - Setting internet.Speed_Internet_Lock can block Internet above a set speed.
+- **This car's radio browser opened google.com.** VERIFIED by the owner (2026-12-28). The radio lists no Wi-Fi, so the
+  link is LIKELY the iPhone's Bluetooth hotspot. Telnet not tried yet.
 - iPhone hotspot over Bluetooth: one owner reports success (308, iPhone 6S+), one reports
   failure (2014 308, iPhone 5S). Search summaries only; the forum refused direct reading.
 
