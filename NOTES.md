@@ -8,7 +8,10 @@ Updated 2026-12-28. Labels: VERIFIED (seen in a document, log or my own test), L
 - 3.x = SMEG, 5.x = SMEG+ iV1, 6.x = SMEG+ iV2. LIKELY (several forum/GitHub sources agree).
 - The 508 got its 7" touchscreen with the September 2014 facelift. VERIFIED (press).
   A 2014 508 with touchscreen is therefore LIKELY a 5.x. 6.x is not ruled out.
-- 6.x is a different board from 5.x. LIKELY (KRoperUK HARDWARE.md; separate approval file).
+- 6.x is a different board from 5.x, and 5.x firmware cannot be updated to 6.x. LIKELY: several independent
+  forums and a seller say so, and the two have separate Brazilian approvals (5.x: March 2014, 6.x: June 2015).
+  Those dates suggest a 2014 car has 5.x. The radio is a supplier part that changed during the car's production.
+  https://peugeot-community.nl/forum/viewtopic.php?t=7642 , https://www.mittns.de/thread/29-smeg-software-update-faq/
 
 ## Hardware (5.x), from the Magneti Marelli datasheet, 14/10/13
 - MPC5121 at 396 MHz, 512 MB RAM, 800x480. VERIFIED for the NAV unit in the datasheet.

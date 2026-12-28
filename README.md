@@ -35,4 +35,9 @@ python bench/estimate.py
 ## Rules
 No vendor firmware, Apple keys or certificates in this repository. No flashing without a backup and a tested way back.
 
+No personal data either: no names, e-mail addresses, VIN, positions, photos or radio logs.
+`tools/check_private.py` checks this before every commit and push. Git does not copy hooks, so in a new clone
+create `.git/private-words.txt` with your own private words and call the script from `pre-commit` (`staged`)
+and `pre-push` (`history`).
+
 Not affiliated with Apple, Peugeot or Stellantis. Use at your own risk. Licence: [MIT](LICENSE).

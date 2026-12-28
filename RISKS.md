@@ -10,3 +10,5 @@
 | Apple chip | Read the version, later use it as designed. No key extraction, no keys from other products. |
 | Distraction | Parked tests only. |
 | Third-party code | Read before running. The CarPlay receivers are GPL-3.0: copying their code would make this project GPL-3.0. |
+| Private data on GitHub | Automatic check before every commit and push, plus GitHub secret scanning. Photos and logs from the car stay on the PC. |
+| Flashing 6.x firmware onto a 5.x radio | Never. It is made for a different board and could brick the radio. |
