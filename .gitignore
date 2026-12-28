@@ -11,3 +11,4 @@ venv/
 *.p7b
 *.sqlite
 SMEG_PLUS_UPG/
+private/
