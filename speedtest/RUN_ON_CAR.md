@@ -6,7 +6,9 @@ Nothing here writes to the radio. The test lives in the radio's temporary memory
 ## Prepare the USB stick (at home)
 1. Use any small USB stick. Back up anything on it first — you will format it.
 2. Format it **FAT32**.
-3. Copy the single file **`build/speedtest.out`** onto it. Put nothing else on the stick, and make no folders.
+3. With the stick plugged into the laptop, run **`python tools/prepare_stick.py E:`** (use the stick's drive
+   letter). It copies the module as **`SPEEDTST.OUT`** — a short, uppercase name the radio's old filesystem can read.
+   Put nothing else on the stick.
 
 ## In the car
 1. Park, ignition on.
@@ -30,4 +32,4 @@ Three clips are timed. The important one is **"moving map"** fps:
 
 ## If something goes wrong
 - The radio freezes or restarts: switch the ignition off and on. The test is not stored, so it will be gone.
-- Loading fails: the tool stops and changes nothing. Check the stick has exactly one file named `speedtest.out`.
+- Loading fails: the tool stops and changes nothing. Check the stick has exactly one file named `SPEEDTST.OUT`.
