@@ -3,7 +3,8 @@ Updated 2026-12-28. Labels: VERIFIED (seen in a document, log or my own test), L
 "Real unit" = someone else's SMEG+, not this 508.
 
 ## Phase 0: which radio
-- Version of this car: **UNKNOWN, still needed**.
+- Version of this car: **UNKNOWN, still needed**. Hold the Configuration button under the screen about 5 s, then
+  "System version". Forum users also report holding SOURCE or MENU. LIKELY, varies by car.
 - 3.x = SMEG, 5.x = SMEG+ iV1, 6.x = SMEG+ iV2. LIKELY (several forum/GitHub sources agree).
 - The 508 got its 7" touchscreen with the September 2014 facelift. VERIFIED (press).
   A 2014 508 with touchscreen is therefore LIKELY a 5.x. 6.x is not ruled out.
@@ -42,32 +43,43 @@ Updated 2026-12-28. Labels: VERIFIED (seen in a document, log or my own test), L
 - iPhone hotspot over Bluetooth: one owner reports success (308, iPhone 6S+), one reports
   failure (2014 308, iPhone 5S). Search summaries only; the forum refused direct reading.
 
-## H.264 measurement
-Script: measure/h264_cycles.py. ffmpeg 9.1, one thread, vector code off, 800x480, 30 fps
-test clips, 6000 frames each, Core Ultra 7 155H. Reference clock 2.995 GHz.
+## CarPlay protocol (corrected 2026-12-28)
+- **The USB blocker reported earlier was wrong.** The iPhone changes mode after a USB vendor request
+  (0xC0 / 0x52 / index 4), then the host selects the CarPlay configuration (6), which offers USBMUX + NCM
+  networking. The receiver stays USB host. LIKELY: AllPlay reports this on a real iPhone with Linux and macOS;
+  LIVI says "any USB port (no OTG required)". Not tried by us, and not tried on an iPhone 15.
+- Authentication: receivers can use a genuine Apple coprocessor over I2C. carplayd reports full sessions with a
+  2.0C chip. The radio's chip is MFI337S2313; its version is UNKNOWN. Register 0x02 gives the protocol version.
+  Using the car's own chip needs no key extraction. We do not use certificate/key files from other products.
+- 800x480 is a standard CarPlay size. The receivers we read offer 30-60 fps; whether an iPhone accepts less is UNKNOWN.
+- VxWorks has an `ld` shell command that loads a module into RAM. VERIFIED as listed on a real C4.
+  Loading our own module that way, without flashing, is LIKELY possible but untested.
 
-| Clip | Measured cycles/frame (PC) |
-|---|---|
-| Moving map, baseline | 4.14 M |
-| Moving map, high profile | 5.92 M |
-| Mostly still screen | 1.96 M |
+## H.264 speed on the radio's processor family
+Tools: bench/. The decoder (h264bsd, plain C) is compiled for PowerPC 603e and run in an emulated CPU.
+Instructions are **counted**, so emulator speed does not matter. 12 frames per clip, all identical to ffmpeg's
+output. Cache misses come from a simulated 32 KB, 8-way data cache (4 frames). VERIFIED counts.
 
-Scaling: instructions = cycles x (turbo / 2.995) x PC instructions-per-clock;
-e300 cycles = instructions / e300 instructions-per-clock; fps = 396 M / e300 cycles.
-Assumed best/mid/worst: turbo 4.0/4.5/4.8 GHz, PC 2.0/2.75/3.5, e300 0.9/0.6/0.4.
+| Clip (synthetic, 800x480) | Instructions/frame | fps, whole CPU (worst / middle / best) | fps, 60% of CPU |
+|---|---|---|---|
+| Mostly still screen | 5.2 M | 31 / 44 / 63 | 19 / 26 / 38 |
+| Map sliding | 17.4 M | 13 / 17 / 23 | 8 / 10 / 14 |
+| Map turning and zooming, 1.5 Mbit/s | 20.7 M | 11 / 15 / 20 | 7 / 9 / 12 |
+| Same, 3 Mbit/s | 26.0 M | 9 / 12 / 16 | 5 / 7 / 10 |
+| Same, 6 Mbit/s | 32.9 M | 7 / 10 / 13 | 4 / 6 / 8 |
 
-| Clip | fps, whole CPU (worst / mid / best) | fps, 60% of CPU |
-|---|---|---|
-| Moving map, baseline | 7 / 14 / 32 | 4 / 8 / 19 |
-| Moving map, high | 5 / 10 / 23 | 3 / 6 / 14 |
-| Mostly still | 14 / 29 / 68 | 9 / 18 / 41 |
+The fps columns are LIKELY at best: clocks per instruction, memory delay and the 60% share are assumptions
+(bench/estimate.py). First frames cost 14-54 M instructions. Drawing is not included; the simple colour
+conversion used here costs another 18 M instructions, so it must be done better or by the graphics hardware.
+The decoder is not tuned for this chip, so there is also room for improvement.
 
-The PC cycles are measured. The scaling and the 60% share are GUESSES. Colour conversion
-and drawing are not included, so real figures would be lower.
+An earlier estimate scaled from PC timings (measure/h264_cycles.py). It gave similar numbers and is kept as a cross-check.
 
 ## Sources
 - Repos: jlfernandes22/SMEG5.43.A.R2, botioni/smeg-companion, KRoperUK/smeg-plus-patches, bousqi/SMEG_PLUS
-- USB role swap for CarPlay: https://www.qnx.com/developers/docs/6.6.0.update/com.qnx.doc.dev_pub.ref_guide/topic/usblauncher_config_supported_applications.html
+- CarPlay receivers read (not copied): UnmetDecade/AllPlay 9086b0d, f-io/LIVI cd10cf0, AdamEXu/cars beb904f, lvalen91/carplayd 4eb2544
+- H.264 decoder: https://github.com/oneam/h264bsd (42bcb5d, Apache 2.0)
+- Version screen: https://peugeot.navigation.com/product-list/Catalog/Catalog_RCZ_2020/en_US/PeugeotSA/USD
 - 508 facelift: https://www.carsales.com.au/editorial/details/paris-motor-show-facelifted-peugeot-508-debut-45997
 - 6.x and CarPlay: https://www.frenchcarforum.co.uk/forum/viewtopic.php?p=795633
 - iPhone hotspot success: https://www.forum-peugeot.com/Forum/threads/smeg-tuto-connexion-internet-partage-connection.9448/latest

@@ -1,11 +1,13 @@
-# PLAN
-- [ ] **Phase 0** Read the radio version (photo of System Information). If 6.x: stop, test USB CarPlay first.
-- [x] **Phase 1** CarPlay on 5.x: **NO-GO** (2026-12-28). Reasons in NOTES.md and RISKS.md.
-- [ ] **Phase 2** Mini CarPlay
-  1. Car check, parked, no changes made: does the radio's browser open a plain http page through the iPhone's Bluetooth hotspot?
-  2. Dashboard with fake data on the PC (800x480, ES3/ES5, large buttons, day/night, reconnect, "phone not connected").
-  3. Emulator, only if a legally obtained firmware package is available. It needs Linux.
-  4. Car, parked. Page opened from the browser; nothing installed or written.
-  - Starting choice: hosted plain-http page, no iPhone app. Speed and clock from the radio itself.
-  - Fallback if step 1 fails: a page on a USB stick, using car data only.
-- [ ] **Phase 3** Extras, only after Phase 2 works.
+# PLAN: real CarPlay on the original screen
+The mini dashboard is dropped (owner's decision, 2026-12-28).
+
+- [ ] **0. Identify the radio.** If 6.x: stop here and test its built-in CarPlay by USB.
+- [x] **1. Can it work on 5.x?** Not ruled out. USB: LIKELY fine. Apple chip and speed: open.
+- [ ] **2. Answer the open questions on the car**, parked, each step with the owner's yes:
+  1. Reach the radio's telnet shell over the iPhone's Bluetooth hotspot; read-only commands.
+  2. Load a small module into RAM only (no flashing) that times the H.264 decoder.
+  3. Ask the Apple chip for its version number, nothing else.
+- [ ] **GO / NO-GO:** go if about 15 fps is realistic and the car's own Apple chip can authenticate.
+- [ ] **3. Build the receiver**, in order: USB mode switch, iAP2 and authentication, network over USB,
+      AirPlay session, video, touch, audio. Test each part on the PC first.
+- [ ] **4. Install permanently.** Only with a backup and a tested recovery method.

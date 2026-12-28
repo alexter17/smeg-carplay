@@ -1,0 +1,13 @@
+__pycache__/
+*.elf
+*.h264
+clips/
+h264bsd/
+venv/
+# never publish: vendor firmware, Apple keys, car data
+*.bin
+*.out
+*.pk8
+*.p7b
+*.sqlite
+SMEG_PLUS_UPG/

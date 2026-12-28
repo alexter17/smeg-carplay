@@ -1,12 +1,12 @@
 # RISKS
-**Rule: no write to the radio without the owner's yes for that exact step.** Nothing has been written.
+**No write to the radio without the owner's yes for that exact step.** Nothing has been written so far.
 
-| Risk | Status / what we do |
+| Risk | What we do |
 |---|---|
-| Flashing bricks the radio | No flashing planned. No firmware here has been shown on a 508. One 208 hung on the logo after a theme install and recovered later for unknown reasons. |
-| smeg-companion changes settings | Its app can write radio settings over telnet. Do not use those functions. |
-| Telnet is not read-only | Any typed command runs on the radio. Use an agreed list of read-only commands. |
-| Plain http can be read or altered | Send no messages, contacts or passwords. Protect any position data. |
-| Distraction | Parked tests only. Do not disable the radio's speed lock. |
-| Apple authentication | No key extraction. The chip in the radio stays untouched. |
-| Downloaded repos | Kept outside this project. None of their scripts were run. |
+| Flashing bricks the radio | No flashing before step 4. No firmware here has been shown on a 508. One 208 hung on the logo after a theme install and recovered later for unknown reasons. |
+| A RAM module crashes the radio | It should be gone after a restart, but that is untested. A module can still damage stored data if written badly, so ours will contain no file or flash writes. |
+| Telnet is not read-only | Any typed command runs on the radio. Use an agreed list. |
+| CAN bus | Send nothing. |
+| Apple chip | Read the version, later use it as designed. No key extraction, no keys from other products. |
+| Distraction | Parked tests only. |
+| Third-party code | Read before running. The CarPlay receivers are GPL-3.0: copying their code would make this project GPL-3.0. |
