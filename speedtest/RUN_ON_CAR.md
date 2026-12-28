@@ -10,6 +10,11 @@ Nothing here writes to the radio. The test lives in the radio's temporary memory
    letter). It copies the module as **`SPEEDTST.OUT`** — a short, uppercase name the radio's old filesystem can read.
    Put nothing else on the stick.
 
+> **Keep the laptop on the phone, not home Wi-Fi.** In the driveway the laptop may jump to home Wi-Fi and drop the
+> radio mid-test. Best: connect the laptop to the iPhone with a **USB cable** (USB tethering) — home Wi-Fi cannot steal
+> that. The iPhone still feeds the radio over Bluetooth at the same time. The tools now refuse to start if the laptop
+> is not on the hotspot, so a run can no longer begin and then drop.
+
 ## In the car
 1. Park, ignition on.
 2. iPhone: Personal Hotspot on. Connect the **laptop to the hotspot (Wi-Fi)** and the **radio to the hotspot (Bluetooth)**.
