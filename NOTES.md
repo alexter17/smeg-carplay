@@ -3,8 +3,11 @@ Updated 2026-12-28. Labels: VERIFIED (seen in a document, log or my own test), L
 "Real unit" = someone else's SMEG+, not this 508.
 
 ## Phase 0: which radio
-- Version of this car: **UNKNOWN, still needed**. Hold the Configuration button under the screen about 5 s, then
-  "System version". Forum users also report holding SOURCE or MENU. LIKELY, varies by car.
+- Version of this car: **SMEG5.43.A.R2, CD 26482, dated 19-09-17, screen version 32.00**. VERIFIED (read by the owner
+  on the System Information screen, 2026-12-28). So it is a SMEG+ iV1 (5.x), not a 6.x.
+- Same version, CD number and date as the Peugeot 208 used by KRoperUK. That car's boot software has the same build date
+  (26 May 2017) as the Citroen C4 in the bousqi logs, so their findings LIKELY apply here too.
+- It has built-in maps, so it is LIKELY the NAV variant with 512 MB RAM. To confirm with memShow.
 - 3.x = SMEG, 5.x = SMEG+ iV1, 6.x = SMEG+ iV2. LIKELY (several forum/GitHub sources agree).
 - The 508 got its 7" touchscreen with the September 2014 facelift. VERIFIED (press).
   A 2014 508 with touchscreen is therefore LIKELY a 5.x. 6.x is not ruled out.

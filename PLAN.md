@@ -1,7 +1,7 @@
 # PLAN: real CarPlay on the original screen
 The mini dashboard is dropped (owner's decision, 2026-12-28).
 
-- [ ] **0. Identify the radio.** Working assumption: 5.x, to be confirmed. If 6.x: stop here and test its built-in CarPlay by USB.
+- [x] **0. Identify the radio.** SMEG5.43.A.R2 (5.x), confirmed 2026-12-28. No built-in CarPlay.
 - [x] **1. Can it work on 5.x?** Not ruled out. USB: LIKELY fine. Apple chip and speed: open.
 - [ ] **2. Answer the open questions on the car**, parked, each step with the owner's yes:
   1. Reach the radio's telnet shell over the iPhone's Bluetooth hotspot; read-only commands.

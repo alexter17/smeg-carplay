@@ -9,7 +9,7 @@ Research into running **real Apple CarPlay on the original touchscreen of a 2014
 ## Where it stands
 | Question | Answer so far |
 |---|---|
-| Which radio version is it? | Not known yet. 6.x may already have CarPlay; this project is about 5.x |
+| Which radio version is it? | SMEG5.43.A.R2 (5.x), confirmed on the car. No built-in CarPlay |
 | Can the USB port do it? | Likely. Other open-source receivers work from a normal USB host port |
 | Can it authenticate to the iPhone? | Open. The radio has its own Apple chip, but its version is unknown |
 | Is the processor fast enough? | Open. Still screens look fine, moving maps are the problem |
