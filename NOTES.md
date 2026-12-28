@@ -33,6 +33,14 @@ Updated 2026-12-28. Labels: VERIFIED (seen in a document, log or my own test), L
 - Kernel SSL symbols stop at TLS 1.0. VERIFIED. The browser may carry its own copy,
   but modern HTTPS will LIKELY fail.
 
+## This exact radio, read over telnet (2026-12-28)
+Reached from the laptop at `172.20.10.5` over the iPhone Bluetooth hotspot. VERIFIED, read-only.
+- `version`: VxWorks 6.7, Freescale MPC5121E ADS, boot name DB600, built 26 May 2017 — same build as the other cars studied.
+- `memShow`: about **227 MB free**, largest free block ~220 MB. Plenty for the test and for CarPlay buffers.
+- `i` (tasks): the radio's own tasks run at priority 0-56 and sit idle (PEND/DELAY). Our test at priority 250 cannot
+  starve them. Telnet shell is open with no login.
+- Saved locally under private/ (never uploaded).
+
 ## What each repo proves on real hardware
 | Repo | Proven | Not proven |
 |---|---|---|
